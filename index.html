@@ -1,1 +1,179 @@
-file
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <title>SomeChat — Discord Style</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', Arial, sans-serif;
+      background: #36393f;
+      color: #dcddde;
+      display: flex;
+      height: 100vh;
+    }
+    .sidebar {
+      width: 80px;
+      background: #202225;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 16px 0;
+    }
+    .sidebar .server {
+      width: 48px;
+      height: 48px;
+      border-radius: 24px;
+      background: #5865f2;
+      margin-bottom: 16px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 26px;
+      font-weight: bold;
+    }
+    .sidebar .server:hover {
+      background: #4752c4;
+    }
+    .chat-container {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+    }
+    .channel-bar {
+      background: #2f3136;
+      height: 48px;
+      display: flex;
+      align-items: center;
+      padding: 0 24px;
+      font-size: 18px;
+      letter-spacing: 0.5px;
+      border-bottom: 1px solid #23272a;
+    }
+    .messages {
+      flex: 1;
+      padding: 24px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+    }
+    .message {
+      display: flex;
+      align-items: flex-start;
+      margin-bottom: 16px;
+    }
+    .avatar {
+      width: 40px;
+      height: 40px;
+      border-radius: 20px;
+      background: #5865f2;
+      margin-right: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: bold;
+    }
+    .message-content {
+      background: #40444b;
+      padding: 10px 16px;
+      border-radius: 10px;
+      min-width: 80px;
+      max-width: 420px;
+    }
+    .username {
+      font-weight: bold;
+      color: #fff;
+      margin-bottom: 2px;
+    }
+    .input-bar {
+      height: 60px;
+      background: #40444b;
+      display: flex;
+      align-items: center;
+      padding: 0 24px;
+      border-top: 1px solid #23272a;
+    }
+    .input-bar input {
+      flex: 1;
+      height: 36px;
+      border: none;
+      border-radius: 8px;
+      padding: 0 12px;
+      font-size: 16px;
+      background: #2f3136;
+      color: #dcddde;
+    }
+    .input-bar button {
+      margin-left: 8px;
+      height: 36px;
+      background: #5865f2;
+      border: none;
+      color: #fff;
+      border-radius: 6px;
+      padding: 0 18px;
+      font-size: 16px;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+    .input-bar button:hover {
+      background: #4752c4;
+    }
+    ::placeholder {
+      color: #72767d;
+    }
+  </style>
+</head>
+<body>
+  <div class="sidebar">
+    <div class="server">S</div>
+    <div class="server" style="background:#3ba55d;">G</div>
+    <div class="server" style="background:#eb459e;">P</div>
+  </div>
+  <div class="chat-container">
+    <div class="channel-bar"># общий-чат</div>
+    <div class="messages" id="messages">
+      <div class="message">
+        <div class="avatar">A</div>
+        <div>
+          <div class="username">Alex</div>
+          <div class="message-content">Привет! Добро пожаловать в чат.</div>
+        </div>
+      </div>
+      <div class="message">
+        <div class="avatar" style="background: #3ba55d;">M</div>
+        <div>
+          <div class="username">Masha</div>
+          <div class="message-content">Спасибо! Как дела?</div>
+        </div>
+      </div>
+    </div>
+    <form class="input-bar" onsubmit="sendMessage(event)">
+      <input type="text" id="msgInput" placeholder="Введите сообщение..." autocomplete="off" />
+      <button type="submit">Отправить</button>
+    </form>
+  </div>
+  <script>
+    function sendMessage(e) {
+      e.preventDefault();
+      const input = document.getElementById('msgInput');
+      const text = input.value.trim();
+      if (!text) return;
+      const messages = document.getElementById('messages');
+      const message = document.createElement('div');
+      message.className = 'message';
+      message.innerHTML = `
+        <div class="avatar" style="background:#5865f2;">В</div>
+        <div>
+          <div class="username">Вы</div>
+          <div class="message-content"></div>
+        </div>
+      `;
+      message.querySelector('.message-content').textContent = text;
+      messages.appendChild(message);
+      input.value = '';
+      messages.scrollTop = messages.scrollHeight;
+    }
+  </script>
+</body>
+</html>
